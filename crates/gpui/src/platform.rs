@@ -2,6 +2,8 @@ mod app_menu;
 mod keyboard;
 mod keystroke;
 mod platform_info;
+#[cfg(target_os = "windows")]
+mod shared_texture;
 
 #[cfg(all(target_os = "linux", feature = "wayland"))]
 #[expect(missing_docs)]
@@ -85,6 +87,8 @@ use uuid::Uuid;
 pub use app_menu::*;
 pub use keyboard::*;
 pub use keystroke::*;
+#[cfg(target_os = "windows")]
+pub use shared_texture::*;
 
 /// Whether the platform is presenting a window's frames.
 ///

@@ -1172,6 +1172,12 @@ pub struct PaintSurface {
     pub content_mask: ContentMask<ScaledPixels>,
     #[cfg(any(target_os = "macos", target_os = "ios"))]
     pub image_buffer: objc2_core_foundation::CFRetained<objc2_core_video::CVPixelBuffer>,
+    #[cfg(target_os = "windows")]
+    pub corner_radii: Corners<ScaledPixels>,
+    #[cfg(target_os = "windows")]
+    pub opacity: f32,
+    #[cfg(target_os = "windows")]
+    pub texture: std::sync::Arc<crate::SharedTexture>,
 }
 
 impl From<PaintSurface> for Primitive {
